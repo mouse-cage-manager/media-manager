@@ -39,8 +39,11 @@ input,select,button{min-height:44px}button{min-width:44px;touch-action:manipulat
 .ico.sm svg{width:14px;height:14px}.ico.sm::after{content:"";position:absolute;inset:-12px}
 .solv{flex:none;width:100%}
 .plus{width:100%;font-size:1.4rem}
+.vh{align-self:flex-end;margin-bottom:10px;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px .4rem;white-space:nowrap}
+.dl sup{font-size:.7em}
 .lg{border:0;background:none;color:inherit;font:inherit;font-weight:700;width:auto;min-height:36px;padding:0 .3rem;display:inline-flex;gap:.3rem;align-items:center;cursor:pointer}
 .tcard.col>*:not(legend){display:none}.tcard.col{padding-top:0;padding-bottom:0}
+.rt{font-size:.85em;font-weight:700}
 .dl{font-size:.8em;font-weight:700;opacity:.85}
 .line.basic{flex-wrap:nowrap;gap:.35rem;align-items:flex-end}.line.basic label{flex:1 1 0;font-size:.7rem}
 .line.basic input,.line.basic select{min-height:38px;padding:.25rem .35rem}.line.basic>span{padding-bottom:.55rem;font-size:.75rem}
@@ -67,13 +70,18 @@ input,select,button{min-height:44px}button{min-width:44px;touch-action:manipulat
 const $=i=>document.getElementById(i),up=x=>Math.ceil(x/5-1e-9)*5,f=x=>Math.round(x*1000)/1000;
 const vol=x=>x>=1-1e-9?f(x)+' ml':f(x*1000)+' µl',esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const blank=r=>({r:r||'',name:'',mw:'',c:'',u:'mM',s:'',w:''});
-const R={glucose:['Glucose',180.16],pyruvate:['Sodium pyruvate',110.04]};
+const R={glucose:['Glucose',180.16],pyruvate:['Sodium pyruvate',110.04],e2:['E2 (Estradiol)',272.38],t:['T (Testosterone)',288.42],p4:['P4 (Progesterone)',314.46]};
+const HORM=new Set(['e2','t','p4']),MASS={'g/L':1,'mg/L':1e-3,'ng/L':1e-9},MOL={M:1000,mM:1,'µM':1e-3,nM:1e-6},UN=[['M','M'],['mM','mM'],['µM','µM'],['nM','nM'],['g/L','g/L'],['mg/L','mg/L'],['ng/L','ng/L'],['ml/L','ml/L']];
+const num=x=>String(+x.toPrecision(3)),r1=z=>z<10?Math.round(z*10)/10:Math.round(z);
+const fmtG=g=>g>=1?num(g)+' g/L':g>=1e-3?num(g*1e3)+' mg/L':g>=1e-6?num(g*1e6)+' µg/L':num(g*1e9)+' ng/L';
+const fmtC=m=>m>=1?num(m)+' mM':m>=1e-3?num(m*1e3)+' µM':m>=1e-6?num(m*1e6)+' nM':num(m*1e9)+' pM';
 let S={plate:'24',num:'1',wells:'',vol:{6:['','',''],12:['','',''],24:[0.2,0.7,3],96:['','','']},t:[[blank('glucose')],[blank()]]};
 const PW={6:'',12:1,24:0.5,96:''};
 const MINMG=25; // 2% rule: the scale reads 1 mg (±0.5 mg), so weigh at least 25 mg (0.5/25 = 2%)
 try{const x=JSON.parse(localStorage.getItem('media3'));if(x&&x.t)S=x;else{const o=JSON.parse(localStorage.getItem('media2'));if(o&&o.vol)S.vol=o.vol}}catch(e){}
 for(let i=1;i<=20;i++)$('num').add(new Option(i));
 $('num').add(new Option('—',''));
+S.t.forEach(t=>t.forEach(r=>{if(r.u==='%'||r.u==='v'){r.u=r.u==='%'?'g/L':'ml/L';if(r.c!=='')r.c=String(Math.round(+r.c*10*1e6)/1e6)}}));
 S.vol[6]=S.vol[6]||['','',''];S.tvol=S.tvol||{};if(S.tv!==undefined&&S.tvol[96]===undefined)S.tvol[96]=S.tv;
 const tvol=()=>{const v=S.tvol[S.plate];return v===undefined?PW[S.plate]:v};
 S.tw=S.tw||S.t.map(t=>(t[0]&&t[0].w)||'');
@@ -95,12 +103,15 @@ const FLASK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke=
 function rows(){
  const inp=(i,j,k,l,v,type,cls='')=>`<label class="${cls}">${l}<input data-p="${i},${j},${k}" value="${esc(v)}" ${type}></label>`,n='type="number" min="0" step="any" inputmode="decimal"';
  const sel=(i,j,k,l,v,o,cls='')=>`<label class="${cls}">${l}<select data-p="${i},${j},${k}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select></label>`;
- $('treat').innerHTML=S.t.map((t,i)=>`<fieldset class="tcard${S.col[i]?' col':''}" style="--tc:var(--tc${i%8})"><legend><button type="button" class="lg" data-col="${i}" aria-expanded="${!S.col[i]}" title="${S.col[i]?'Expand':'Collapse'}"><span aria-hidden="true">${S.col[i]?'▸':'▾'}</span> Treatment ${i+1}</button></legend><div class="thead"><button class="ico sm${S.sv[i]!=null?' on':''}" data-sv="${i}" aria-pressed="${S.sv[i]!=null}" aria-label="Change solvent" title="Change solvent">${FLASK}</button><label class="fbsb"><input type="checkbox" data-tf="${i}"${S.tf[i]??S.fbsOn?' checked':''}>FBS</label><label class="wl"><span>Well number <b data-eq="${i}" style="font-weight:600"></b></span><input data-tw="${i}" value="${esc(tw(i))}" type="text" inputmode="tel" placeholder="e.g. 24×3+4"></label>${S.sv[i]!=null?`<label class="wl sl"><span>Solvent</span><input class="solv" data-svi="${i}" value="${esc(S.sv[i])}" placeholder="e.g. PBS"></label>`:''}</div>`+t.map((r,j)=>`<div class="row"><div class="full rline">${sel(i,j,'r','Reagent',r.r,[['','Select'],['glucose',R.glucose[0]],['pyruvate',R.pyruvate[0]],['other','Other']])}<div class="tools"><button class="mini" data-del="${i},${j}" aria-label="Delete" title="Delete">🗑</button><button class="mini" data-copy="${i},${j}" aria-label="Duplicate" title="Duplicate">⧉</button></div></div>${r.r=='other'?`<div class="full trio">${inp(i,j,'name','Name',r.name,'')}${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,[['M','M'],['mM','mM'],['%','% (w/v)'],['v','% (v/v)']])}</div>${r.u=='v'?'':inp(i,j,'mw','MW (g/mol)',r.mw,n,'full')}`:`${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,[['M','M'],['mM','mM'],['%','% (w/v)'],['v','% (v/v)']])}`}</div>`).join('')+`<div class="foot"><button class="mini" data-add="${i}" aria-label="Add row" title="Add row">＋</button>${S.t.length>1?`<button class="mini" data-dt="${i}" aria-label="Remove treatment" title="Remove treatment">🗑</button>`:''}<button class="mini" data-ct="${i}" aria-label="Copy treatment" title="Copy treatment">⧉</button></div></fieldset>`).join('')+'<button class="plus" data-at="1" aria-label="Add treatment" title="Add treatment">＋</button>';
+ $('treat').innerHTML=S.t.map((t,i)=>`<fieldset class="tcard${S.col[i]?' col':''}" style="--tc:var(--tc${i%8})"><legend><button type="button" class="lg" data-col="${i}" aria-expanded="${!S.col[i]}" title="${S.col[i]?'Expand':'Collapse'}"><span aria-hidden="true">${S.col[i]?'▸':'▾'}</span> Treatment ${i+1}</button></legend><div class="thead"><button class="ico sm${S.sv[i]!=null?' on':''}" data-sv="${i}" aria-pressed="${S.sv[i]!=null}" aria-label="Change solvent" title="Change solvent">${FLASK}</button><label class="fbsb"><input type="checkbox" data-tf="${i}"${S.tf[i]??S.fbsOn?' checked':''}>FBS</label><label class="wl"><span>Well number <b data-eq="${i}" style="font-weight:600"></b></span><input data-tw="${i}" value="${esc(tw(i))}" type="text" inputmode="tel" placeholder="e.g. 24×3+4"></label>${S.sv[i]!=null?`<label class="wl sl"><span>Solvent</span><input class="solv" data-svi="${i}" value="${esc(S.sv[i])}" placeholder="e.g. PBS"></label>`:''}</div>`+t.map((r,j)=>`<div class="row"><div class="full rline">${sel(i,j,'r','Reagent',r.r,[['','Select'],...Object.entries(R).map(([k,v])=>[k,v[0]]),['other','Other']])}${HORM.has(r.r)?'<span class="vh" title="Stock and dilutions are made in ethanol">Ethanol</span>':''}<div class="tools"><button class="mini" data-del="${i},${j}" aria-label="Delete" title="Delete">🗑</button><button class="mini" data-copy="${i},${j}" aria-label="Duplicate" title="Duplicate">⧉</button></div></div>${r.r=='other'?`<div class="full trio">${inp(i,j,'name','Name',r.name,'')}${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}</div>${r.u=='ml/L'?'':inp(i,j,'mw','MW (g/mol)',r.mw,n,'full')}`:`${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}`}</div>`).join('')+`<div class="foot"><button class="mini" data-add="${i}" aria-label="Add row" title="Add row">＋</button>${S.t.length>1?`<button class="mini" data-dt="${i}" aria-label="Remove treatment" title="Remove treatment">🗑</button>`:''}<button class="mini" data-ct="${i}" aria-label="Copy treatment" title="Copy treatment">⧉</button></div></fieldset>`).join('')+'<button class="plus" data-at="1" aria-label="Add treatment" title="Add treatment">＋</button>';
 }
 const tube=(name,V,lines)=>`<div class="tube${V<=1.5?' epp':V<=15?' thin':''}"><div class="cap"></div><div class="body"></div><p><b>${name}</b></p>${lines.map(l=>`<p>${l}</p>`).join('')}</div>`;
-const chip=o=>`<span class="chip" style="--c:var(--sc${(o.id-1)%6})">${o.oth?esc(o.rn):'Stock '+o.id}</span>`;
+const fmtN=N=>{if(N<=1000)return '1:'+N;const e=Math.floor(Math.log10(N)+1e-9),m=N/10**e;return Math.abs(m-1)<1e-9?`1:10<sup>${e}</sup>`:`1:${+m.toPrecision(3)}×10<sup>${e}</sup>`};
+const cs=(o,m)=>o.pct?num(m)+' g/L':o.mu?`${fmtG(m*o.mw/1000)} (${fmtC(m)})`:fmtC(m);
+const chip=(o,N=1)=>`<span class="chip" style="--c:var(--sc${(o.id-1)%6})">${o.oth?esc(o.rn):'Stock '+o.id}${N>1?` <span class="rt">· ${fmtN(N)}</span>`:''}</span>`;
+const src=(o,j,n=1)=>chip(o,100**j*n);
 const tnm=(i,t)=>`<span class="tn" style="--tc:var(--tc${i%8})">${t}</span>`;
-function calc(){
+function calc(act,it=0){act=act||{};
  const W=S.wells!==''?ev(S.wells)||0:+S.plate*+S.num,v=S.vol[S.plate],ok=v.every(x=>x!=='');
  let h='',used=0,med=0,warn=[];
  if(!ok)warn.push(`Enter the ${S.plate}-well volumes in Settings.`);
@@ -111,53 +122,81 @@ function calc(){
  const per=+tvol();
  const info=r=>{
   const known=R[r.r],c=+r.c,mw=known?known[1]:+r.mw,rn=known?known[0]:r.name||'Reagent';
-  if(r.u=='v')return r.r&&c>0&&c<=100?{rn,vv:c,oth:!known}:null;
-  if(!r.r||!(c>0)||(r.u!='%'&&!(mw>0)))return null;
-  const pct=r.u=='%'&&!(mw>0),conc=pct?c:r.u=='%'?c*10000/mw:c*(r.u=='M'?1000:1);
-  return{rn,oth:!known,conc,pct,key:[rn,mw||'',pct].join('|'),gm:x=>pct?x*10:x*mw/1000};
+  if(r.u==='ml/L')return r.r&&c>0&&c<=1000?{rn,vv:c,oth:!known}:null;
+  const mf=MASS[r.u];
+  if(!r.r||!(c>0)||(mf===undefined&&!(mw>0)))return null;
+  const pct=mf!==undefined&&!(mw>0),conc=pct?c*mf:mf!==undefined?c*mf*1000/mw:c*(MOL[r.u]||1);
+  return{rn,mu:mf!==undefined&&!pct,oth:!known,hor:HORM.has(r.r),mw,conc,pct,key:[rn,mw||'',pct].join('|'),gm:x=>pct?x:x*mw/1000};
  };
+ const ssv=(r,i)=>HORM.has(r.r)?'Ethanol':sol(i);
  const plan=new Map();
  S.t.forEach((t,i)=>{const w=ev(tw(i));if(!(w>0)||!(per>0))return;const V=up(w*per);
-  t.forEach(r=>{const x=info(r);if(!x||x.vv)return;const k=x.key+'|'+sol(i),q=plan.get(k)||{...x,sv:sol(i),max:0,maxV:0,min:Infinity,need:false},mg=x.gm(x.conc)*V;
+  t.forEach(r=>{const x=info(r);if(!x||x.vv)return;const k=x.key+'|'+ssv(r,i),q=plan.get(k)||{...x,sv:ssv(r,i),max:0,min:Infinity,need:false},mg=x.gm(x.conc)*V;
    q.max=Math.max(q.max,x.conc);q.min=Math.min(q.min,x.conc*V);
-   if(!(mg>=MINMG||(mg>=1&&Math.abs(mg-Math.round(mg))<0.005)))q.need=true;
+   if(x.hor||!(mg>=MINMG||(mg>=1&&Math.abs(mg-Math.round(mg))<0.005)))q.need=true;
    plan.set(k,q)})});
- plan.forEach((q,key)=>{if(!q.need)return;let st=q.pct?1:100;while(st<=q.max)st*=10;
-  while(q.min*1000/st<10&&st/10>q.max&&q.gm(st/10)>=MINMG)st/=10;
-  stocks.set(key,{id:stocks.size+1,rn:q.rn,oth:q.oth,sv:q.sv,st,sc:`${st}${q.pct?'%':' mM'}`,g:q.gm(st),pct:q.pct,ul:0,dil:{},dsv:0,dv:[]})});
- const fr=Math.min(100,Math.max(0,+(S.fbs??1)||0))/100,fpOf=i=>(S.tf[i]??S.fbsOn)?fr:0;const bySv=new Map(),liq=new Map();
+ plan.forEach((q,key)=>{if(!q.need)return;let st=q.hor?100:q.pct?10:100;
+  if(!q.hor){while(st<=q.max)st*=10;while(q.min*1000/st<10&&st/10>q.max&&q.gm(st/10)>=MINMG)st/=10}
+  stocks.set(key,{id:stocks.size+1,key,rn:q.rn,oth:q.oth,hor:q.hor,mw:q.mw,sv:q.sv,st,sc:`${st}${q.pct?' g/L':' mM'}`,g:q.gm(st),pct:q.pct,ul:0,dil:{},need:{},hv:[],dsv:0,dv:[],cust:{},mu:q.mu&&!q.pct})});
+ const fr=Math.min(100,Math.max(0,+(S.fbs??1)||0))/100,fpOf=i=>(S.tf[i]??S.fbsOn)?fr:0;const bySv=new Map(),liq=new Map(),recs=[];
  S.t.forEach((t,i)=>{
   const w=ev(tw(i));if(!(w>0))return;used+=w;
   if(!(per>0)){warn.push('Enter the treatment volume in Settings.');return}
-  const V=up(w*per),lines=[];let taken=0,bad=false;
+  const V=up(w*per),lines=[];let taken=0,bad=false,Eh=0,hasH=false;
+  const nh=t.filter(r=>{const x=info(r);return x&&x.hor&&!x.vv&&stocks.get(x.key+'|'+ssv(r,i))}).length,B=V/Math.max(1,nh);
   t.forEach(r=>{
    if(!r.r&&r.c==='')return;
    const x=info(r);if(!x){bad=true;return}
-   const label=esc(`${x.rn} ${r.c} ${r.u=='v'?'% (v/v)':r.u}`),o=stocks.get(x.key+'|'+sol(i));
-   if(x.vv){const y=V*x.vv/100;taken+=y;if(x.oth)liq.set(x.rn,(liq.get(x.rn)||0)+y);lines.push(`${label}<br><b>${vol(y)} of ${esc(x.rn)}</b>${y<0.001?'<br>Too small to pipette. Dilute it first.':''}`);return}
+   const label=esc(`${x.rn} ${r.c} ${r.u}`),sk=x.key+'|'+ssv(r,i),o=stocks.get(sk);
+   if(x.vv){const y=V*x.vv/1000;taken+=y;if(x.oth)liq.set(x.rn,(liq.get(x.rn)||0)+y);lines.push(`${label}<br><b>${vol(y)} of ${esc(x.rn)}</b>${y<0.001?'<br>Too small to pipette. Dilute it first.':''}`);return}
    if(!o){lines.push(`${label}<br><b>Powder ${Math.round(x.gm(x.conc)*V)} mg</b>`);return}
-   const y=V*1000*x.conc/o.st,r1=z=>z<10?Math.round(z*10)/10:Math.round(z);let d=1;while(y*d<=2)d*=10;const u=r1(y*d);if(d>1)o.dil[d]=(o.dil[d]||0)+u/1000;else o.ul+=u;taken+=u/1000;
-   lines.push(`${label}<br><b>${vol(u/1000)} from ${chip(o)}${d>1?` <span class="dl">1:${d}</span>`:''}</b>`);
+   if(x.hor){
+    const Ca=act[sk]||o.st,b0=V*1000*x.conc/Ca;
+    if(b0>V*1000){lines.push(`${label}<br><b>Higher than the stock concentration</b>`);return}
+    let j=0;while(b0*100**j<=2&&j<6)j++;
+    let n=1,u=r1(b0*100**j);
+    if(u>B&&j>=1){const bb=b0*100**(j-1);for(const m of [2,5,10,20,50]){if(bb*m>2){if(r1(bb*m)<=B){n=m;u=r1(bb*m)}break}}}
+    if(n>1){const jj=j-1,k=jj+'|'+n,c=o.cust[k]||(o.cust[k]={jj,n,need:0});c.need+=u/1000;lines.push(`${label}<br><b>${vol(u/1000)} from ${src(o,jj,n)}</b>`)}
+    else{if(j>0)o.need[j]=(o.need[j]||0)+u/1000;else o.ul+=u;lines.push(`${label}<br><b>${vol(u/1000)} from ${src(o,j)}</b>`)}
+    taken+=u/1000;Eh+=u;hasH=true;return}   const y=V*1000*x.conc/o.st;let d=1;while(y*d<=2)d*=10;const u=r1(y*d);if(d>1)o.dil[d]=(o.dil[d]||0)+u/1000;else o.ul+=u;taken+=u/1000;
+   lines.push(`${label}<br><b>${vol(u/1000)} from ${chip(o,d)}</b>`);
   });
   if(bad)lines.push('<b>A reagent is incomplete (check reagent, concentration and MW)</b>');
   if(!lines.length)lines.push('Enter a reagent');
+  recs.push({i,V,lines,taken,Eh,hasH});
+ });
+
+ const phi=Math.max(0,...recs.filter(r=>r.hasH).map(r=>r.Eh/r.V));let topE=0;
+ recs.forEach(({i,V,lines,taken,Eh,hasH})=>{
+  if(hasH){const top=Math.max(0,r1(phi*V-Eh));if(top>0){lines.push(`<b>Ethanol ${vol(top/1000)}</b><br>vehicle (equalises ethanol)`);taken+=top/1000;topE+=top/1000}
+   const E=Eh+top;lines.push(`Total ethanol ${+(E/(V*10)).toPrecision(2)}%`);if(E>V+1e-6)warn.push(`Treatment ${i+1}: ethanol exceeds 0.1%.`)}
   const rest=Math.max(0,V-taken);const fp=fpOf(i),gk=JSON.stringify([sol(i),fp]),gg=bySv.get(gk)||{x:0,ids:[]};gg.x+=rest;gg.ids.push(i);bySv.set(gk,gg);
-  if(taken>V)warn.push(`Treatment ${i+1}: stock volumes exceed the total volume.`);
+  if(taken>V+1e-9)warn.push(`Treatment ${i+1}: stock volumes exceed the total volume.`);
   h+=tube(tnm(i,`Treatment ${i+1} (${vol(V)})`),V,[...lines,`<b>${fp?`${f(fp*100)}% FBS `:''}${esc(sol(i))} ${vol(rest)}</b>`]);
  });
  if(used>W)warn.push(`Treatment wells (${used}) exceed total wells (${W}).`);
  $('eq').textContent=eqText(S.wells);document.querySelectorAll('[data-eq]').forEach(e=>e.textContent=eqText(tw(+e.dataset.eq)));
  $('warn').textContent=[...new Set(warn)].join(' ');const sec=(t,x)=>x?`<h3 class="head">${t}</h3>${x}`:'';
  stocks.forEach(o=>{for(const k of Object.keys(o.dil)){const d=+k;let Vd=Math.max(1,Math.ceil(o.dil[k]-1e-9));while(Vd*1000/d<2)Vd++;o.ul+=Vd*1000/d;o.dsv+=Vd-Vd/d;o.dv.push({d,Vd})}});
+ stocks.forEach(o=>{o.cv=[];for(const c of Object.values(o.cust)){let Vc=Math.max(1,Math.ceil(c.need-1e-9));while(Vc*1000/c.n<2)Vc++;const q=Vc/c.n;if(c.jj===0)o.ul+=q*1000;else o.need[c.jj]=(o.need[c.jj]||0)+q;o.dsv+=Vc-q;o.cv.push({...c,V:Vc})}});
+ stocks.forEach(o=>{const K=Math.max(0,...Object.keys(o.need).map(Number));let nx=0;
+  for(let j=K;j>=1;j--){const Vj=Math.max(1,Math.ceil((o.need[j]||0)+nx/100-1e-9));o.hv.unshift({j,V:Vj});o.dsv+=Vj-Vj/100;nx=Vj}
+  if(K>=1)o.ul+=nx*10});
  const mlOf=o=>Math.max(1,Math.ceil(o.ul/1000-1e-9),Math.ceil(MINMG/o.g-1e-9));
- const sh=[...stocks.values()].map(o=>{const ml=mlOf(o);return tube(`${chip(o)} ${o.oth?'':esc(o.rn)} (${vol(ml)})`,ml,[`approx. ${o.sc}`,`<b>Powder ${Math.round(o.g*ml)} mg</b>`,o.sv==='DMEM'?`Dissolve in DMEM ${vol(ml)}`:`Dissolve in ${esc(o.sv)}`])}).join('');
- const dh=[...stocks.values()].map(o=>o.dv.map(({d,Vd})=>tube(`${chip(o)} <span class="dl">1:${d}</span> (${vol(Vd)})`,Vd,[`approx. ${f(o.st/d)}${o.pct?'%':' mM'}`,`<b>${chip(o)} ${vol(Vd/d)}</b>`,`<b>${esc(o.sv)} ${vol(Vd-Vd/d)}</b>`])).join('')).join('');
+ const na={};stocks.forEach(o=>{if(o.hor){const ml=mlOf(o);na[o.key]=Math.round(o.g*ml)/ml/o.mw*1000}});
+ if(it<3&&JSON.stringify(na)!==JSON.stringify(act))return calc(na,it+1);
+ const sh=[...stocks.values()].map(o=>{const ml=mlOf(o);
+  const cv=jj=>o.cv.filter(c=>c.jj===jj).map(c=>tube(`${src(o,c.jj,c.n)} (${vol(c.V)})`,c.V,[`approx. ${cs(o,o.st/(100**c.jj*c.n))}`,`Dilution ${fmtN(100**c.jj*c.n)}`,`<b>${src(o,c.jj)} ${vol(c.V/c.n)}</b>`,`<b>${esc(o.sv)} ${vol(c.V-c.V/c.n)}</b>`])).join('');
+  return tube(`${chip(o)} ${o.oth?'':esc(o.rn)} (${vol(ml)})`,ml,[`approx. ${cs(o,o.st)}`,`<b>Powder ${Math.round(o.g*ml)} mg</b>`,o.sv==='DMEM'?`Dissolve in DMEM ${vol(ml)}`:`Dissolve in ${esc(o.sv)}`])
+  +o.dv.map(({d,Vd})=>tube(`${chip(o,d)} (${vol(Vd)})`,Vd,[`approx. ${cs(o,o.st/d)}`,`Dilution ${fmtN(d)}`,`<b>${chip(o)} ${vol(Vd/d)}</b>`,`<b>${esc(o.sv)} ${vol(Vd-Vd/d)}</b>`])).join('')
+  +cv(0)+o.hv.map(({j,V})=>tube(`${src(o,j)} (${vol(V)})`,V,[`approx. ${cs(o,o.st/100**j)}`,`Dilution ${fmtN(100**j)}`,`<b>${src(o,j-1)} ${vol(V/100)}</b>`,`<b>${esc(o.sv)} ${vol(V-V/100)}</b>`])).map((t,k)=>t+cv(o.hv[k].j)).join('')}).join('');
+ const dh='';
  const forL=ids=>`For ${ids.map(i=>tnm(i,`Treatment ${i+1}`)).join(', ')}`;
- const sdOf=sv=>[...stocks.values()].filter(o=>o.sv===sv).reduce((n,o)=>n+mlOf(o)+o.dsv,0),usedS=new Set();
+ const sdOf=sv=>[...stocks.values()].filter(o=>o.sv===sv).reduce((n,o)=>n+mlOf(o)+o.dsv,0)+(sv==='Ethanol'?topE:0),usedS=new Set();
  const pre=d=>[...bySv].filter(([gk,g])=>{const[sv,fp]=JSON.parse(gk);return g.x>0&&(d?sv==='DMEM'&&fp>0:sv!=='DMEM')}).map(([gk,g])=>{const[sv,fp]=JSON.parse(gk),sd=(!d&&!fp&&!usedS.has(sv))?(usedS.add(sv),sdOf(sv)):0,T=up(g.x+sd),m=esc(sv);return tube(`${fp?`${f(fp*100)}% FBS `:''}${m}${sd?'':' for treatments'} (${vol(T)})`,T,[`<b>${m} ${vol(T*(1-fp))}</b>`,...(fp?[`<b>FBS ${vol(T*fp)}</b>`,'Mix before use']:[]),...(sd?[`For stocks: ${vol(sd)}`,`For treatments: ${vol(g.x)}`]:[`Needed: ${vol(g.x)}`]),forL(g.ids)])}).join('');
  const pg=bySv.get(JSON.stringify(['DMEM',0])),pt=pg?pg.x:0,sd=[...stocks.values()].filter(o=>o.sv==='DMEM').reduce((n,o)=>n+mlOf(o)+o.dsv,0),PT=up(pt+sd);
  const plain=pt+sd>0?tube(`DMEM without FBS (${vol(PT)})`,PT,[`<b>DMEM ${vol(PT)}</b>`,...(sd?[`For stocks: ${vol(sd)}`]:[]),...(pt?[`For treatments: ${vol(pt)}`,forL(pg.ids)]:[])]):'';
- const pf=pre(false),solo=[...new Set([...stocks.values()].map(o=>o.sv))].filter(sv=>sv!=='DMEM'&&!usedS.has(sv)).map(sv=>{const sd=sdOf(sv),T=up(sd);return tube(`${esc(sv)} for stocks (${vol(T)})`,T,[`<b>${esc(sv)} ${vol(T)}</b>`,`Needed: ${vol(sd)}`])}).join('');
+ const pf=pre(false),solo=[...new Set([...stocks.values()].map(o=>o.sv))].filter(sv=>sv!=='DMEM'&&!usedS.has(sv)).map(sv=>{const sd=sdOf(sv),T=up(sd);return tube(`${esc(sv)}${sv==='Ethanol'&&topE>0?'':' for stocks'} (${vol(T)})`,T,[`<b>${esc(sv)} ${vol(T)}</b>`,...(sv==='Ethanol'&&topE>0?[`For stocks: ${vol(sd-topE)}`,`Treatment top-up: ${vol(topE)}`]:[`Needed: ${vol(sd)}`])])}).join('');
  $('tubes').innerHTML=sec('① Basic (DMEM)',base)+sec('② Stock solutions',sh+dh+[...liq].map(([n,y])=>tube(esc(n),y,[`<b>${vol(y)} of ${esc(n)}</b>`,'Total needed'])).join('')+plain+pre(true)+pf+solo)+sec('③ Treatment',h);
  try{localStorage.setItem('media3',JSON.stringify(S))}catch(e){}
 }
