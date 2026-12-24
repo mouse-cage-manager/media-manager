@@ -94,8 +94,6 @@ input.tg:checked{background:var(--tc2)}input.tg:checked::before{transform:transl
 <div class="line"><label>Preset name<input id="pname" maxlength="80" placeholder="e.g. E2 dose series"></label><button id="psave" type="button">Save</button></div>
 <div id="plist"></div><p id="mmsg" class="note"></p>
 <details id="cloud"><summary>Supabase sync</summary>
-<label>Project URL<input id="sbu" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
-<label>Anon (publishable) key<input id="sbk" type="text" autocomplete="off"></label>
 <label>Email<input id="sbe" type="email" autocomplete="username"></label>
 <label>Password<input id="sbp" type="password" autocomplete="current-password"></label>
 <div class="line"><button id="sbin" type="button">Sign in</button><button id="sbup" type="button">Sign up</button><button id="sbout" type="button">Sign out</button></div>
@@ -356,7 +354,8 @@ sync();rows();calc();
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let sb=null,user=null,presets=[],pend=null;
 const msg=t=>{$('mmsg').textContent=t||''};
-const cfg=()=>LS('media3_sb')||{};
+const SB_DEFAULT={url:'https://bnrisoanmzimqmzfurqg.supabase.co',key:'sb_publishable_5kTWHhHLW9pS5dgaTbhS9w_Jtpmc5N4'}; // publishable key: safe to ship in the page (data is protected by RLS)
+const cfg=()=>({...SB_DEFAULT,...(LS('media3_sb')||{})});
 const loadLib=()=>window.supabase?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=()=>ng(new Error('Could not load the Supabase library (no network access?)'));document.head.appendChild(s)});
 async function connect(){const c=cfg();if(!c.url||!c.key)return false;await loadLib();sb=window.supabase.createClient(c.url,c.key);const{data}=await sb.auth.getSession();user=data.session?.user||null;return true}
 const T='media_presets';
@@ -370,7 +369,7 @@ async function refresh(){
  $('msrc').textContent=user?`Saving to Supabase (${user.email})`:'Saving on this device only. Sign in to Supabase below to sync across devices.';
  try{presets=await listP()}catch(e){presets=[];msg(e.message||String(e))}
  $('plist').innerHTML=presets.length?presets.map((p,i)=>`<div class="pr"><span>${esc(p.name)}<small>${esc(new Date(p.updated_at).toLocaleString())}</small></span><button type="button" data-pl="${i}">Load</button><button type="button" data-pd="${i}">${pend===i?'Delete?':'🗑'}</button></div>`).join(''):'<p class="note">No presets yet.</p>';
- const c=cfg();$('sbu').value=c.url||'';$('sbk').value=c.key||'';$('sbe').value=c.email||''}
+ $('sbe').value=cfg().email||''}
 const wrap=async f=>{try{msg('');await f()}catch(e){msg(e.message||String(e))}};
 $('mbtn').onclick=()=>{$('menu').hidden=false;refresh()};
 $('mclose').onclick=()=>{$('menu').hidden=true};
@@ -379,7 +378,7 @@ $('psave').onclick=()=>wrap(async()=>{const n=$('pname').value.trim();if(!n){msg
 $('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;wrap(async()=>{
  if(b.dataset.pl!==undefined){applyState(presets[b.dataset.pl].data);$('pname').value=presets[b.dataset.pl].name;$('menu').hidden=true}
  else if(b.dataset.pd!==undefined){const i=+b.dataset.pd;if(pend===i){pend=null;await delP(presets[i]);await refresh()}else{pend=i;await refresh()}}})};
-const readCfg=()=>{const c={url:$('sbu').value.trim().replace(/\/+$/,''),key:$('sbk').value.trim(),email:$('sbe').value.trim()};if(!c.url||!c.key||!c.email||!$('sbp').value)throw new Error('Enter URL, key, email and password.');LS('media3_sb',c);return c};
+const readCfg=()=>{const c={...cfg(),email:$('sbe').value.trim()};if(!c.email||!$('sbp').value)throw new Error('Enter email and password.');LS('media3_sb',{email:c.email});return c};
 $('sbin').onclick=()=>wrap(async()=>{const c=readCfg();await connect();const{data,error}=await sb.auth.signInWithPassword({email:c.email,password:$('sbp').value});if(error)throw error;user=data.user;$('sbp').value='';await refresh();msg('Signed in.')});
 $('sbup').onclick=()=>wrap(async()=>{const c=readCfg();await connect();const{data,error}=await sb.auth.signUp({email:c.email,password:$('sbp').value});if(error)throw error;user=data.session?.user||null;$('sbp').value='';await refresh();msg(user?'Account created and signed in.':'Check your email to confirm, then press Sign in.')});
 $('sbout').onclick=()=>wrap(async()=>{if(sb)await sb.auth.signOut();user=null;await refresh();msg('Signed out.')});
