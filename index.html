@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -49,29 +48,64 @@ input,select,button{min-height:44px}button{min-width:44px;touch-action:manipulat
 .line.basic input,.line.basic select{min-height:38px;padding:.25rem .35rem}.line.basic>span{padding-bottom:.55rem;font-size:.75rem}
 .thead{align-items:flex-end;flex-wrap:wrap}.thead .ico.sm{margin-bottom:12px}
 .wl{flex:1 1 7rem;font-size:.75rem}
-.sl{flex:1 1 5.5rem}
+.sl{flex:1 1 5.5rem}.pl{flex:0 1 4.6rem}
 .rline{display:flex;gap:.4rem;align-items:flex-end}.rline>label{flex:1}
 .trio{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:.4rem}
 .mini{position:relative;width:30px;height:30px;min-width:30px;min-height:30px;padding:0;font-size:.9rem;border-radius:6px}.mini::after{content:"";position:absolute;inset:-4px}
 .tools{gap:.5rem;padding-bottom:7px}.foot{gap:.5rem}
+
+.hd{display:flex;justify-content:space-between;align-items:center;gap:.5rem}#mbtn{font-size:1.3rem;line-height:1}
+#menu{position:fixed;inset:0;background:#0006;z-index:10;display:flex;justify-content:flex-end}#menu[hidden]{display:none}
+.mp{width:min(24rem,100%);height:100%;overflow:auto;background:var(--card);padding:.8rem;padding-top:calc(.8rem + env(safe-area-inset-top,0px));border-left:1px solid var(--line)}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem}.note{font-size:.8rem;margin:.3rem 0;overflow-wrap:anywhere}
+.pr{display:flex;gap:.4rem;align-items:center;border-bottom:1px solid var(--line);padding:.3rem 0}.pr span{flex:1;min-width:0;overflow-wrap:anywhere}.pr small{display:block;opacity:.7}
+#cloud label{margin:.4rem 0}
+#pmap{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pw{margin:.3rem 0}.sw{position:relative}.pm{display:block;width:100%;height:auto;touch-action:pan-y}
+.pcard.col>*:not(legend){display:none}.pcard.col{padding-top:0;padding-bottom:0}
+.rok,.rno{position:absolute;transform:translate(-50%,-50%);width:34px;min-width:34px;height:30px;min-height:30px;padding:0;font-weight:700;color:var(--c);border:2px solid var(--c);border-radius:8px;background:var(--card)}
+.rin{position:absolute;transform:translate(-50%,-50%);width:6.5rem;min-height:30px;height:30px;padding:0 .3rem;text-align:center;font-weight:700;color:var(--c);border:2px solid var(--c);border-radius:8px;background:var(--card);-webkit-user-select:text;user-select:text}
+.pm .ax{font-size:9px;fill:var(--ink);opacity:.6;text-anchor:middle}.pm .wc{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.pm .rg{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:var(--c);stroke-width:2;pointer-events:none}.pm .rg.on{stroke-width:4}
+.pm .rl{font-size:10px;font-weight:700;fill:var(--c);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3px}.pm .rl.s{font-size:9px;font-weight:600}
+.pm .pv{fill:color-mix(in srgb,var(--c,var(--ink)) 20%,transparent);stroke:var(--c,var(--ink));stroke-width:3;stroke-dasharray:6 3;pointer-events:none}.pm .pvt{font-size:10px;font-weight:700;text-anchor:middle;fill:var(--c,var(--ink));pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:3px}.pm .pvt[hidden]{display:none}.pm .pv[hidden]{display:none}
+.nm{margin:.2rem 0 .3rem}
+.tgl{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:.6rem;font-size:.95rem;font-weight:700;margin:.5rem .2rem}
+input.tg{appearance:none;-webkit-appearance:none;width:48px;min-width:48px;height:28px;min-height:28px;padding:0;border-radius:14px;position:relative;cursor:pointer;background:var(--line);border:0;flex:none;transition:background .15s}
+input.tg::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--card);transition:transform .15s}
+input.tg:checked{background:var(--tc2)}input.tg:checked::before{transform:translateX(20px)}input.tg:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 </style></head><body><main>
-<h1>Media Manager</h1>
+<header class="hd"><h1>Media Manager</h1><button id="mbtn" type="button" aria-label="Menu" title="Menu">☰</button></header>
 <fieldset><legend>Basic</legend><div class="line basic">
 <label style="flex:0 0 4.4rem">Plate<select id="plate"><option>6</option><option>12</option><option selected>24</option><option>96</option></select></label>
 <label style="flex:0 0 4.4rem">Number<select id="num"></select></label><span>or</span>
 <label>Or well number<input id="wells" type="text" inputmode="tel" placeholder="24×3+4"><span id="eq"></span></label></div></fieldset>
+<label class="tgl"><span>Plate plan</span><input type="checkbox" id="planOn" class="tg" role="switch"></label>
+<fieldset id="plan" class="pcard col"><legend><button type="button" class="lg" id="pcb" aria-expanded="false"><span aria-hidden="true">▸</span> Plate plan</button></legend><div id="pmap"></div><p id="pmsg" class="note">Long-press a well, then drag (across plates too) to select a group. Tap a group, then type its name on the map. Long-press a group again to delete it.</p><div id="prp"></div></fieldset>
 <div id="treat"></div>
 <details><summary>Settings (volume per well)</summary><div class="line">
 <label>5% medium (µl/well)<input id="a" type="number" step="any" inputmode="decimal"></label>
 <label>1% medium (µl/well)<input id="b" type="number" step="any" inputmode="decimal"></label>
 <label>1% medium extra (ml)<input id="e" type="number" step="any" inputmode="decimal"></label><label>Treatment volume (µl/well)<input id="tv" type="number" step="any" inputmode="decimal"></label></div><div class="line"><label class="fbsb"><input id="fbsOn" type="checkbox">Add FBS to all treatments</label><label>Treatment FBS (%)<input id="fbs" type="number" min="0" max="100" step="any" inputmode="decimal"></label></div></details>
 <h2>You should prepare…</h2><p id="warn"></p><div id="tubes"></div>
-</main><script>
+</main>
+<div id="menu" hidden><div class="mp" role="dialog" aria-label="Presets"><div class="mh"><b>Presets</b><button id="mclose" type="button" aria-label="Close">✕</button></div>
+<p id="msrc" class="note"></p>
+<div class="line"><label>Preset name<input id="pname" maxlength="80" placeholder="e.g. E2 dose series"></label><button id="psave" type="button">Save</button></div>
+<div id="plist"></div><p id="mmsg" class="note"></p>
+<details id="cloud"><summary>Supabase sync</summary>
+<label>Project URL<input id="sbu" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
+<label>Anon (publishable) key<input id="sbk" type="text" autocomplete="off"></label>
+<label>Email<input id="sbe" type="email" autocomplete="username"></label>
+<label>Password<input id="sbp" type="password" autocomplete="current-password"></label>
+<div class="line"><button id="sbin" type="button">Sign in</button><button id="sbup" type="button">Sign up</button><button id="sbout" type="button">Sign out</button></div>
+</details></div></div>
+<script>
 const $=i=>document.getElementById(i),up=x=>Math.ceil(x/5-1e-9)*5,f=x=>Math.round(x*1000)/1000;
 const vol=x=>x>=1-1e-9?f(x)+' ml':f(x*1000)+' µl',esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const blank=r=>({r:r||'',name:'',mw:'',c:'',u:'mM',s:'',w:''});
 const R={glucose:['Glucose',180.16],pyruvate:['Sodium pyruvate',110.04],e2:['E2 (Estradiol)',272.38],t:['T (Testosterone)',288.42],p4:['P4 (Progesterone)',314.46]};
-const HORM=new Set(['e2','t','p4']),MASS={'g/L':1,'mg/L':1e-3,'ng/L':1e-9},MOL={M:1000,mM:1,'µM':1e-3,nM:1e-6},UN=[['M','M'],['mM','mM'],['µM','µM'],['nM','nM'],['g/L','g/L'],['mg/L','mg/L'],['ng/L','ng/L'],['ml/L','ml/L']];
+const HORM=new Set(['e2','t','p4']),MASS={'g/L':1,'mg/L':1e-3,'ng/L':1e-9},MOL={M:1000,mM:1,'µM':1e-3,nM:1e-6},UN=[['M','M'],['mM','mM'],['µM','µM'],['nM','nM'],['g/L','g/L'],['mg/L','mg/L'],['ng/L','ng/L'],['ml/L','ml/L'],['v/v %','v/v (%)']],isVol=u=>u==='ml/L'||u==='v/v %';
 const num=x=>String(+x.toPrecision(3)),r1=z=>z<10?Math.round(z*10)/10:Math.round(z);
 const fmtG=g=>g>=1?num(g)+' g/L':g>=1e-3?num(g*1e3)+' mg/L':g>=1e-6?num(g*1e6)+' µg/L':num(g*1e9)+' ng/L';
 const fmtC=m=>m>=1?num(m)+' mM':m>=1e-3?num(m*1e3)+' µM':m>=1e-6?num(m*1e6)+' nM':num(m*1e9)+' pM';
@@ -81,11 +115,11 @@ const MINMG=25; // 2% rule: the scale reads 1 mg (±0.5 mg), so weigh at least 2
 try{const x=JSON.parse(localStorage.getItem('media3'));if(x&&x.t)S=x;else{const o=JSON.parse(localStorage.getItem('media2'));if(o&&o.vol)S.vol=o.vol}}catch(e){}
 for(let i=1;i<=20;i++)$('num').add(new Option(i));
 $('num').add(new Option('—',''));
-S.t.forEach(t=>t.forEach(r=>{if(r.u==='%'||r.u==='v'){r.u=r.u==='%'?'g/L':'ml/L';if(r.c!=='')r.c=String(Math.round(+r.c*10*1e6)/1e6)}}));
-S.vol[6]=S.vol[6]||['','',''];S.tvol=S.tvol||{};if(S.tv!==undefined&&S.tvol[96]===undefined)S.tvol[96]=S.tv;
 const tvol=()=>{const v=S.tvol[S.plate];return v===undefined?PW[S.plate]:v};
-S.tw=S.tw||S.t.map(t=>(t[0]&&t[0].w)||'');
-const tw=i=>S.tw[i]??'';
+const planOn=()=>S.planOn!==false;
+const rgN=i=>!planOn()?0:(S.rg[S.plate]||[]).reduce((n,g)=>g.t===i&&g.p<pc()?n+(g.r1-g.r0+1)*(g.c1-g.c0+1):n,0);
+const tw=i=>{const n=rgN(i);return n>0?String(n):(S.tw[i]??'')};
+const tlab=i=>`Treatment ${i+1}`+(planOn()&&S.tn[i]?` · ${esc(S.tn[i])}`:'');
 function ev(x){
  const t=String(x).normalize('NFKC').replace(/[×xX]/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\s/g,'');
  if(t==='')return 0;let i=0;
@@ -95,15 +129,22 @@ function ev(x){
  const v=add();return i===t.length&&Number.isFinite(v)&&v>=0?Math.ceil(v-1e-9):NaN;
 }
 const eqText=x=>/[^\d\s]/.test(String(x))?(Number.isNaN(ev(x))?'Check the formula':`= ${ev(x)} wells`):'';
-S.sv=S.sv||[];
 const sol=i=>{const x=(S.sv[i]||'').trim();return !x||x.toLowerCase()==='dmem'?'DMEM':x};
-S.tf=S.tf||[];S.col=S.col||[];
+function norm(){
+S.tn=S.tn||[];S.rg=S.rg||{};S.t.forEach((_,i)=>{if(S.tn[i]===undefined)S.tn[i]=''});
+S.t.forEach(t=>t.forEach(r=>{if(r.u==='%'||r.u==='v'){r.u=r.u==='%'?'g/L':'ml/L';if(r.c!=='')r.c=String(Math.round(+r.c*10*1e6)/1e6)}}));
+S.vol[6]=S.vol[6]||['','',''];S.tvol=S.tvol||{};if(S.tv!==undefined&&S.tvol[96]===undefined)S.tvol[96]=S.tv;
+S.tw=S.tw||S.t.map(t=>(t[0]&&t[0].w)||'');
+S.sv=S.sv||[];
+S.tf=S.tf||[];S.col=S.col||[];S.pv=S.pv||[];}
+norm();
+const perOf=i=>{const x=+S.pv[i];return x>0?x/1000:+tvol()};
 function sync(){$('fbsOn').checked=!!S.fbsOn;$('fbs').value=S.fbs??1;$('tv').value=tvol()===''?'':f(tvol()*1000);$('plate').value=S.plate;$('num').value=S.num;$('wells').value=S.wells;['a','b','e'].forEach((k,i)=>{const x=S.vol[S.plate][i];$(k).value=x===''||i==2?x:f(x*1000)})}
 const FLASK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h6M9 3v6l-4.6 8.4A2 2 0 0 0 6.2 20h9.6a2 2 0 0 0 1.8-2.6L13 9V3"/><path d="M6.8 14.5h8.4"/><path d="M17 4h4.5m0 0-1.6-1.6M21.5 4l-1.6 1.6M21.5 8.5H17m0 0 1.6-1.6M17 8.5l1.6 1.6"/></svg>';
 function rows(){
  const inp=(i,j,k,l,v,type,cls='')=>`<label class="${cls}">${l}<input data-p="${i},${j},${k}" value="${esc(v)}" ${type}></label>`,n='type="number" min="0" step="any" inputmode="decimal"';
  const sel=(i,j,k,l,v,o,cls='')=>`<label class="${cls}">${l}<select data-p="${i},${j},${k}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select></label>`;
- $('treat').innerHTML=S.t.map((t,i)=>`<fieldset class="tcard${S.col[i]?' col':''}" style="--tc:var(--tc${i%8})"><legend><button type="button" class="lg" data-col="${i}" aria-expanded="${!S.col[i]}" title="${S.col[i]?'Expand':'Collapse'}"><span aria-hidden="true">${S.col[i]?'▸':'▾'}</span> Treatment ${i+1}</button></legend><div class="thead"><button class="ico sm${S.sv[i]!=null?' on':''}" data-sv="${i}" aria-pressed="${S.sv[i]!=null}" aria-label="Change solvent" title="Change solvent">${FLASK}</button><label class="fbsb"><input type="checkbox" data-tf="${i}"${S.tf[i]??S.fbsOn?' checked':''}>FBS</label><label class="wl"><span>Well number <b data-eq="${i}" style="font-weight:600"></b></span><input data-tw="${i}" value="${esc(tw(i))}" type="text" inputmode="tel" placeholder="e.g. 24×3+4"></label>${S.sv[i]!=null?`<label class="wl sl"><span>Solvent</span><input class="solv" data-svi="${i}" value="${esc(S.sv[i])}" placeholder="e.g. PBS"></label>`:''}</div>`+t.map((r,j)=>`<div class="row"><div class="full rline">${sel(i,j,'r','Reagent',r.r,[['','Select'],...Object.entries(R).map(([k,v])=>[k,v[0]]),['other','Other']])}${HORM.has(r.r)?'<span class="vh" title="Stock and dilutions are made in ethanol">Ethanol</span>':''}<div class="tools"><button class="mini" data-del="${i},${j}" aria-label="Delete" title="Delete">🗑</button><button class="mini" data-copy="${i},${j}" aria-label="Duplicate" title="Duplicate">⧉</button></div></div>${r.r=='other'?`<div class="full trio">${inp(i,j,'name','Name',r.name,'')}${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}</div>${r.u=='ml/L'?'':inp(i,j,'mw','MW (g/mol)',r.mw,n,'full')}`:`${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}`}</div>`).join('')+`<div class="foot"><button class="mini" data-add="${i}" aria-label="Add row" title="Add row">＋</button>${S.t.length>1?`<button class="mini" data-dt="${i}" aria-label="Remove treatment" title="Remove treatment">🗑</button>`:''}<button class="mini" data-ct="${i}" aria-label="Copy treatment" title="Copy treatment">⧉</button></div></fieldset>`).join('')+'<button class="plus" data-at="1" aria-label="Add treatment" title="Add treatment">＋</button>';
+ $('treat').innerHTML=S.t.map((t,i)=>`<fieldset class="tcard${S.col[i]?' col':''}" style="--tc:var(--tc${i%8})"><legend><button type="button" class="lg" data-col="${i}" aria-expanded="${!S.col[i]}" title="${S.col[i]?'Expand':'Collapse'}"><span aria-hidden="true">${S.col[i]?'▸':'▾'}</span> Treatment ${i+1}<span data-lg="${i}">${planOn()&&S.tn[i]?' · '+esc(S.tn[i]):''}</span></button></legend>${planOn()?`<label class="wl nm"><span>Name</span><input data-tn="${i}" value="${esc(S.tn[i]||'')}" placeholder="e.g. E2 1 nM" maxlength="40"></label>`:''}<div class="thead"><button class="ico sm${S.sv[i]!=null?' on':''}" data-sv="${i}" aria-pressed="${S.sv[i]!=null}" aria-label="Change solvent" title="Change solvent">${FLASK}</button><label class="fbsb"><input type="checkbox" data-tf="${i}"${S.tf[i]??S.fbsOn?' checked':''}>FBS</label><label class="wl"><span>Well number <b data-eq="${i}" style="font-weight:600"></b></span><input data-tw="${i}" value="${esc(tw(i))}" type="text" inputmode="tel" placeholder="e.g. 24×3+4"${rgN(i)>0?' readonly title="Set by the plate plan"':''}></label><label class="wl pl"><span>µl / well</span><input data-pv="${i}" value="${S.pv[i]>0?esc(S.pv[i]):tvol()===''?'':f(tvol()*1000)}" type="text" inputmode="decimal"></label>${S.sv[i]!=null?`<label class="wl sl"><span>Solvent</span><input class="solv" data-svi="${i}" value="${esc(S.sv[i])}" placeholder="e.g. PBS"></label>`:''}</div>`+t.map((r,j)=>`<div class="row"><div class="full rline">${sel(i,j,'r','Reagent',r.r,[['','Select'],...Object.entries(R).map(([k,v])=>[k,v[0]]),['other','Other']])}${HORM.has(r.r)?'<span class="vh" title="Stock and dilutions are made in ethanol">Ethanol</span>':''}<div class="tools"><button class="mini" data-del="${i},${j}" aria-label="Delete" title="Delete">🗑</button><button class="mini" data-copy="${i},${j}" aria-label="Duplicate" title="Duplicate">⧉</button></div></div>${r.r=='other'?`<div class="full trio">${inp(i,j,'name','Name',r.name,'')}${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}</div>${isVol(r.u)?'':inp(i,j,'mw','MW (g/mol)',r.mw,n,'full')}`:`${inp(i,j,'c','Concentration',r.c,n)}${sel(i,j,'u','Unit',r.u,UN)}`}</div>`).join('')+`<div class="foot"><button class="mini" data-add="${i}" aria-label="Add row" title="Add row">＋</button>${S.t.length>1?`<button class="mini" data-dt="${i}" aria-label="Remove treatment" title="Remove treatment">🗑</button>`:''}<button class="mini" data-ct="${i}" aria-label="Copy treatment" title="Copy treatment">⧉</button></div></fieldset>`).join('')+'<button class="plus" data-at="1" aria-label="Add treatment" title="Add treatment">＋</button>';
 }
 const tube=(name,V,lines)=>`<div class="tube${V<=1.5?' epp':V<=15?' thin':''}"><div class="cap"></div><div class="body"></div><p><b>${name}</b></p>${lines.map(l=>`<p>${l}</p>`).join('')}</div>`;
 const fmtN=N=>{if(N<=1000)return '1:'+N;const e=Math.floor(Math.log10(N)+1e-9),m=N/10**e;return Math.abs(m-1)<1e-9?`1:10<sup>${e}</sup>`:`1:${+m.toPrecision(3)}×10<sup>${e}</sup>`};
@@ -119,10 +160,9 @@ function calc(act,it=0){act=act||{};
   [[1,up((W*v[1]+ +v[2])*1.01),up],[5,up(W*v[0]*1.05)]].forEach(([p,V])=>h+=tube(`DMEM FBS${p}% (${vol(V)})`,V,[`DMEM ${vol(V*(1-p/100))}`,`FBS ${vol(V*p/100)}`]));
  }
  const base=h,stocks=new Map();h='';
- const per=+tvol();
  const info=r=>{
   const known=R[r.r],c=+r.c,mw=known?known[1]:+r.mw,rn=known?known[0]:r.name||'Reagent';
-  if(r.u==='ml/L')return r.r&&c>0&&c<=1000?{rn,vv:c,oth:!known}:null;
+  if(isVol(r.u)){const q=r.u==='ml/L'?c:c*10;return r.r&&c>0&&q<=1000?{rn,vv:q,oth:!known}:null}
   const mf=MASS[r.u];
   if(!r.r||!(c>0)||(mf===undefined&&!(mw>0)))return null;
   const pct=mf!==undefined&&!(mw>0),conc=pct?c*mf:mf!==undefined?c*mf*1000/mw:c*(MOL[r.u]||1);
@@ -130,7 +170,7 @@ function calc(act,it=0){act=act||{};
  };
  const ssv=(r,i)=>HORM.has(r.r)?'Ethanol':sol(i);
  const plan=new Map();
- S.t.forEach((t,i)=>{const w=ev(tw(i));if(!(w>0)||!(per>0))return;const V=up(w*per);
+ S.t.forEach((t,i)=>{const w=ev(tw(i));if(!(w>0)||!(perOf(i)>0))return;const V=up(w*perOf(i));
   t.forEach(r=>{const x=info(r);if(!x||x.vv)return;const k=x.key+'|'+ssv(r,i),q=plan.get(k)||{...x,sv:ssv(r,i),max:0,min:Infinity,need:false},mg=x.gm(x.conc)*V;
    q.max=Math.max(q.max,x.conc);q.min=Math.min(q.min,x.conc*V);
    if(x.hor||!(mg>=MINMG||(mg>=1&&Math.abs(mg-Math.round(mg))<0.005)))q.need=true;
@@ -141,8 +181,8 @@ function calc(act,it=0){act=act||{};
  const fr=Math.min(100,Math.max(0,+(S.fbs??1)||0))/100,fpOf=i=>(S.tf[i]??S.fbsOn)?fr:0;const bySv=new Map(),liq=new Map(),recs=[];
  S.t.forEach((t,i)=>{
   const w=ev(tw(i));if(!(w>0))return;used+=w;
-  if(!(per>0)){warn.push('Enter the treatment volume in Settings.');return}
-  const V=up(w*per),lines=[];let taken=0,bad=false,Eh=0,hasH=false;
+  if(!(perOf(i)>0)){warn.push('Enter the volume per well (µl).');return}
+  const V=up(w*perOf(i)),lines=[];let taken=0,bad=false,Eh=0,hasH=false;
   const nh=t.filter(r=>{const x=info(r);return x&&x.hor&&!x.vv&&stocks.get(x.key+'|'+ssv(r,i))}).length,B=V/Math.max(1,nh);
   t.forEach(r=>{
    if(!r.r&&r.c==='')return;
@@ -172,9 +212,10 @@ function calc(act,it=0){act=act||{};
    const E=Eh+top;lines.push(`Total ethanol ${+(E/(V*10)).toPrecision(2)}%`);if(E>V+1e-6)warn.push(`Treatment ${i+1}: ethanol exceeds 0.1%.`)}
   const rest=Math.max(0,V-taken);const fp=fpOf(i),gk=JSON.stringify([sol(i),fp]),gg=bySv.get(gk)||{x:0,ids:[]};gg.x+=rest;gg.ids.push(i);bySv.set(gk,gg);
   if(taken>V+1e-9)warn.push(`Treatment ${i+1}: stock volumes exceed the total volume.`);
-  h+=tube(tnm(i,`Treatment ${i+1} (${vol(V)})`),V,[...lines,`<b>${fp?`${f(fp*100)}% FBS `:''}${esc(sol(i))} ${vol(rest)}</b>`]);
+  h+=tube(tnm(i,`${tlab(i)} (${vol(V)})`),V,[...lines,`<b>${fp?`${f(fp*100)}% FBS `:''}${esc(sol(i))} ${vol(rest)}</b>`]);
  });
  if(used>W)warn.push(`Treatment wells (${used}) exceed total wells (${W}).`);
+ document.querySelectorAll('[data-pv]').forEach(e=>{if(!(S.pv[e.dataset.pv]>0)&&document.activeElement!==e)e.value=tvol()===''?'':f(tvol()*1000)});
  $('eq').textContent=eqText(S.wells);document.querySelectorAll('[data-eq]').forEach(e=>e.textContent=eqText(tw(+e.dataset.eq)));
  $('warn').textContent=[...new Set(warn)].join(' ');const sec=(t,x)=>x?`<h3 class="head">${t}</h3>${x}`:'';
  stocks.forEach(o=>{for(const k of Object.keys(o.dil)){const d=+k;let Vd=Math.max(1,Math.ceil(o.dil[k]-1e-9));while(Vd*1000/d<2)Vd++;o.ul+=Vd*1000/d;o.dsv+=Vd-Vd/d;o.dv.push({d,Vd})}});
@@ -191,18 +232,23 @@ function calc(act,it=0){act=act||{};
   +o.dv.map(({d,Vd})=>tube(`${chip(o,d)} (${vol(Vd)})`,Vd,[`approx. ${cs(o,o.st/d)}`,`Dilution ${fmtN(d)}`,`<b>${chip(o)} ${vol(Vd/d)}</b>`,`<b>${esc(o.sv)} ${vol(Vd-Vd/d)}</b>`])).join('')
   +cv(0)+o.hv.map(({j,V})=>tube(`${src(o,j)} (${vol(V)})`,V,[`approx. ${cs(o,o.st/100**j)}`,`Dilution ${fmtN(100**j)}`,`<b>${src(o,j-1)} ${vol(V/100)}</b>`,`<b>${esc(o.sv)} ${vol(V-V/100)}</b>`])).map((t,k)=>t+cv(o.hv[k].j)).join('')}).join('');
  const dh='';
- const forL=ids=>`For ${ids.map(i=>tnm(i,`Treatment ${i+1}`)).join(', ')}`;
+ const forL=ids=>`For ${ids.map(i=>tnm(i,tlab(i))).join(', ')}`;
  const sdOf=sv=>[...stocks.values()].filter(o=>o.sv===sv).reduce((n,o)=>n+mlOf(o)+o.dsv,0)+(sv==='Ethanol'?topE:0),usedS=new Set();
  const pre=d=>[...bySv].filter(([gk,g])=>{const[sv,fp]=JSON.parse(gk);return g.x>0&&(d?sv==='DMEM'&&fp>0:sv!=='DMEM')}).map(([gk,g])=>{const[sv,fp]=JSON.parse(gk),sd=(!d&&!fp&&!usedS.has(sv))?(usedS.add(sv),sdOf(sv)):0,T=up(g.x+sd),m=esc(sv);return tube(`${fp?`${f(fp*100)}% FBS `:''}${m}${sd?'':' for treatments'} (${vol(T)})`,T,[`<b>${m} ${vol(T*(1-fp))}</b>`,...(fp?[`<b>FBS ${vol(T*fp)}</b>`,'Mix before use']:[]),...(sd?[`For stocks: ${vol(sd)}`,`For treatments: ${vol(g.x)}`]:[`Needed: ${vol(g.x)}`]),forL(g.ids)])}).join('');
  const pg=bySv.get(JSON.stringify(['DMEM',0])),pt=pg?pg.x:0,sd=[...stocks.values()].filter(o=>o.sv==='DMEM').reduce((n,o)=>n+mlOf(o)+o.dsv,0),PT=up(pt+sd);
  const plain=pt+sd>0?tube(`DMEM without FBS (${vol(PT)})`,PT,[`<b>DMEM ${vol(PT)}</b>`,...(sd?[`For stocks: ${vol(sd)}`]:[]),...(pt?[`For treatments: ${vol(pt)}`,forL(pg.ids)]:[])]):'';
  const pf=pre(false),solo=[...new Set([...stocks.values()].map(o=>o.sv))].filter(sv=>sv!=='DMEM'&&!usedS.has(sv)).map(sv=>{const sd=sdOf(sv),T=up(sd);return tube(`${esc(sv)}${sv==='Ethanol'&&topE>0?'':' for stocks'} (${vol(T)})`,T,[`<b>${esc(sv)} ${vol(T)}</b>`,...(sv==='Ethanol'&&topE>0?[`For stocks: ${vol(sd-topE)}`,`Treatment top-up: ${vol(topE)}`]:[`Needed: ${vol(sd)}`])])}).join('');
+ renderMap();
  $('tubes').innerHTML=sec('① Basic (DMEM)',base)+sec('② Stock solutions',sh+dh+[...liq].map(([n,y])=>tube(esc(n),y,[`<b>${vol(y)} of ${esc(n)}</b>`,'Total needed'])).join('')+plain+pre(true)+pf+solo)+sec('③ Treatment',h);
  try{localStorage.setItem('media3',JSON.stringify(S))}catch(e){}
 }
 document.addEventListener('input',ev=>{const e=ev.target,i=e.id;
+ if(e.closest('#menu,#plan'))return;
+ if(i==='planOn'){S.planOn=e.checked;if(!e.checked)selR=null;rows();calc();return}
+ if(e.dataset.tn!==undefined){S.tn[e.dataset.tn]=e.value;afterName();return}
  if(e.dataset.svi!==undefined)S.sv[e.dataset.svi]=e.value;
  else if(e.dataset.tw!==undefined)S.tw[e.dataset.tw]=e.value;
+ else if(e.dataset.pv!==undefined)S.pv[e.dataset.pv]=e.value;
  else if(e.dataset.tf!==undefined)S.tf[e.dataset.tf]=e.checked;
  else if(i=='fbsOn'){S.fbsOn=e.checked;S.tf=[];rows()}
  else if(i=='fbs')S.fbs=e.value;
@@ -213,17 +259,129 @@ document.addEventListener('input',ev=>{const e=ev.target,i=e.id;
  else if(i=='wells'){S.wells=e.value;S.num=e.value===''?'1':'';$('num').value=S.num}
  else S.vol[S.plate]['abe'.indexOf(i)]=e.value===''||i=='e'?e.value:e.value/1000;
  calc()});
-document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(ev.composedPath().includes($('menu'))||ev.composedPath().includes($('plan'))||b.id==='mbtn')return;const d=b.dataset;
  if(d.col!==undefined)S.col[d.col]=!S.col[d.col];
  else if(d.sv!==undefined)S.sv[d.sv]=S.sv[d.sv]!=null?null:'PBS';
- else if(d.at){S.t.push([blank()]);S.tw.push('')}
- else if(d.ct!==undefined){const k=+d.ct,n=S.t.length;for(let m=0;m<n;m++){if(S.sv[m]===undefined)S.sv[m]=null;if(S.tf[m]===undefined)S.tf[m]=null;if(S.tw[m]===undefined)S.tw[m]='';if(S.col[m]===undefined)S.col[m]=false}
-  S.t.splice(k+1,0,JSON.parse(JSON.stringify(S.t[k])));S.tw.splice(k+1,0,S.tw[k]);S.sv.splice(k+1,0,S.sv[k]);S.tf.splice(k+1,0,S.tf[k]);S.col.splice(k+1,0,false)}
- else if(d.dt!==undefined){S.t.splice(+d.dt,1);S.tw.splice(+d.dt,1);S.sv.splice(+d.dt,1);S.tf.splice(+d.dt,1);S.col.splice(+d.dt,1)}
+ else if(d.at){S.t.push([blank()]);S.tw.push('');S.pv.push('');S.tn[S.t.length-1]=''}
+ else if(d.ct!==undefined){const k=+d.ct,n=S.t.length;for(let m=0;m<n;m++){if(S.sv[m]===undefined)S.sv[m]=null;if(S.tf[m]===undefined)S.tf[m]=null;if(S.tn[m]===undefined)S.tn[m]='';if(S.tw[m]===undefined)S.tw[m]='';if(S.pv[m]===undefined)S.pv[m]='';if(S.col[m]===undefined)S.col[m]=false}
+  S.t.splice(k+1,0,JSON.parse(JSON.stringify(S.t[k])));S.tw.splice(k+1,0,S.tw[k]);S.pv.splice(k+1,0,S.pv[k]??'');S.tn.splice(k+1,0,S.tn[k]?S.tn[k]+' copy':'');shiftRg('ins',k);S.sv.splice(k+1,0,S.sv[k]);S.tf.splice(k+1,0,S.tf[k]);S.col.splice(k+1,0,false)}
+ else if(d.dt!==undefined){S.t.splice(+d.dt,1);S.tw.splice(+d.dt,1);S.pv.splice(+d.dt,1);S.tn.splice(+d.dt,1);shiftRg('del',+d.dt);S.sv.splice(+d.dt,1);S.tf.splice(+d.dt,1);S.col.splice(+d.dt,1)}
  else if(d.add!==undefined)S.t[d.add].push(blank());
  else{const[i,j]=(d.del||d.copy).split(',').map(Number);if(d.del)S.t[i].splice(j,1);else S.t[i].splice(j+1,0,{...S.t[i][j]})}
  rows();calc()});
-sync();rows();calc();
-</script></body></html>
 
-</body></html>
+// ---- Plate plan: long-press + drag to select a group of wells ----
+const PL={6:[2,3],12:[3,4],24:[4,6],96:[8,12]},CELL=28,ML=18,MT=16,SELPAD=2;
+let selR=null,drag=null,mapKey='',undoG=null;
+const showUndo=()=>{$('prp').innerHTML=undoG?'<div class="line"><button type="button" id="rgu">Undo delete</button></div>':''};
+const saveS=()=>{try{localStorage.setItem('media3',JSON.stringify(S))}catch(e){}};
+function applyPcol(){$('plan').hidden=!planOn();$('planOn').checked=planOn();const c=S.pcol!==false;$('plan').classList.toggle('col',c);$('pcb').setAttribute('aria-expanded',!c);$('pcb').firstChild.textContent=c?'▸':'▾'}
+$('pcb').onclick=()=>{S.pcol=S.pcol===false;applyPcol();saveS()};
+function shiftRg(op,k){for(const pl of Object.keys(S.rg)){S.rg[pl]=S.rg[pl].filter(g=>!(op==='del'&&g.t===k)).map(g=>{if(op==='ins'&&g.t>k)g.t++;if(op==='del'&&g.t>k)g.t--;return g});if(selR&&!S.rg[pl].includes(selR)&&pl===S.plate)selR=null}}
+function pc(){const n=S.wells!==''?Math.ceil((ev(S.wells)||0)/+S.plate):+S.num||1;return Math.min(20,Math.max(1,n||1))}
+const visRg=()=>(S.rg[S.plate]||[]).filter(g=>g.p<pc());
+const rgName=g=>S.tn[g.t]||`T${g.t+1}`;
+const wid=t=>[...t].reduce((n,c)=>n+(c.charCodeAt(0)>255?1:.62),0);
+const freeT=()=>{const t=S.t.findIndex((_,i)=>!Object.values(S.rg).some(l=>l.some(g=>g.t===i)));return t<0?S.t.length:t};
+function renderMap(force){
+ applyPcol();
+ const ae=document.activeElement;if(!force&&ae&&ae.classList&&ae.classList.contains('rin'))return;
+ const [R_,C_]=PL[S.plate]||PL[24],n=pc(),list=visRg();
+ const key=JSON.stringify([S.plate,n,list,S.tn,selR&&list.indexOf(selR)]);
+ if(!force&&key===mapKey)return;mapKey=key;
+ const W=ML+C_*CELL+4,H=MT+R_*CELL+4;let h='';
+ for(let p=0;p<n;p++){
+  let g=`<svg class="pm" data-p="${p}" data-r="${R_}" data-c="${C_}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Plate ${p+1}">`,inp='';
+  for(let c=0;c<C_;c++)g+=`<text x="${ML+c*CELL+CELL/2}" y="11" class="ax">${c+1}</text>`;
+  for(let r=0;r<R_;r++){g+=`<text x="${ML-5}" y="${MT+r*CELL+CELL/2+3}" class="ax" text-anchor="end">${String.fromCharCode(65+r)}</text>`;for(let c=0;c<C_;c++)g+=`<circle cx="${ML+c*CELL+CELL/2}" cy="${MT+r*CELL+CELL/2}" r="${CELL*.39}" class="wc"/>`}
+  list.filter(q=>q.p===p).forEach(q=>{
+   const x=ML+q.c0*CELL+SELPAD,y=MT+q.r0*CELL+SELPAD,w=(q.c1-q.c0+1)*CELL-2*SELPAD,hh=(q.r1-q.r0+1)*CELL-2*SELPAD,nw=(q.r1-q.r0+1)*(q.c1-q.c0+1),mx=Math.max(2,Math.floor(w/6.2)),cc=`style="--c:var(--tc${q.t%8})"`;
+   const nm=rgName(q),fs=Math.min(10,Math.max(4.5,(w-2)/Math.max(1,wid(nm))));
+   g+=`<rect class="rg${q===selR?' on':''}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" ${cc}/>`;
+   if(q===selR){const L=(x+w/2)/W*100,sty=`--c:var(--tc${q.t%8})`;inp=`<input class="rin" value="${esc(S.tn[q.t]||'')}" maxlength="40" placeholder="Name" aria-label="Group name" style="left:${L}%;top:${(y+hh/2-8)/H*100}%;${sty}"><button type="button" class="rok" aria-label="Confirm name" style="left:calc(${L}% - 20px);top:${(y+hh/2+14)/H*100}%;${sty}">✓</button><button type="button" class="rno" aria-label="Cancel" style="left:calc(${L}% + 20px);top:${(y+hh/2+14)/H*100}%;${sty}">✕</button>`}
+   else g+=`<text class="rl" x="${x+w/2}" y="${y+hh/2-2}" style="--c:var(--tc${q.t%8});font-size:${fs}px">${esc(nm)}</text><text class="rl s" x="${x+w/2}" y="${y+hh/2+10}" ${cc}>${nw} ${nw===1?'well':'wells'}</text>`});
+  g+=`<rect class="pv" rx="10" hidden/><text class="pvt" hidden></text></svg>`;
+  h+=`<div class="pw"><b class="note">Plate ${p+1}</b><div class="sw" style="max-width:${Math.round(W*1.6)}px">${g}${inp}</div></div>`}
+ $('pmap').innerHTML=h;renderPanel()}
+function renderPanel(){
+ const g=selR&&visRg().includes(selR)?selR:null;if(!g)selR=null;if(!g&&undoG){showUndo();return}
+ $('prp').innerHTML=g?`<div class="line"><label>Treatment<select id="rgt">${S.t.map((_,i)=>`<option value="${i}"${i===g.t?' selected':''}>Treatment ${i+1}${S.tn[i]?' · '+esc(S.tn[i]):''}</option>`).join('')}</select></label><button type="button" id="rgd">Delete</button></div><p class="note">${(g.r1-g.r0+1)*(g.c1-g.c0+1)} wells in this group. The name and colour are shared with the Treatment card.</p>`:''}
+function afterName(skip){document.querySelectorAll('[data-lg]').forEach(e=>{const n=S.tn[e.dataset.lg];e.textContent=n?' · '+n:''});document.querySelectorAll('[data-tn]').forEach(e=>{if(document.activeElement!==e)e.value=S.tn[e.dataset.tn]||''});if(skip)renderPanel();else renderMap();calc()}
+function newTreatment(){const t=freeT();if(t>=S.t.length){S.t.push([blank()]);S.tw[t]='';S.pv[t]='';S.tn[t]=''}return t}
+const dims=sv=>({R_:+sv.dataset.r,C_:+sv.dataset.c,W:ML+ +sv.dataset.c*CELL+4,H:MT+ +sv.dataset.r*CELL+4});
+const locate=(e,strict)=>{const svs=[...document.querySelectorAll('svg.pm')];let best=null,bd=1e9;
+ svs.forEach(sv=>{const b=sv.getBoundingClientRect(),dy=e.clientY<b.top?b.top-e.clientY:e.clientY>b.bottom?e.clientY-b.bottom:0;if(dy<bd){bd=dy;best=sv}});
+ if(!best)return null;const b=best.getBoundingClientRect(),{R_,C_,W,H}=dims(best);
+ let c=Math.floor(((e.clientX-b.left)/b.width*W-ML)/CELL),r=Math.floor(((e.clientY-b.top)/b.height*H-MT)/CELL);
+ if(strict&&(bd>0||c<0||r<0||c>=C_||r>=R_))return null;
+ return{p:+best.dataset.p,r:Math.min(R_-1,Math.max(0,r)),c:Math.min(C_-1,Math.max(0,c))}};
+const box=d=>({p0:Math.min(d.a.p,d.b.p),p1:Math.max(d.a.p,d.b.p),r0:Math.min(d.a.r,d.b.r),r1:Math.max(d.a.r,d.b.r),c0:Math.min(d.a.c,d.b.c),c1:Math.max(d.a.c,d.b.c)});
+function drawPv(){document.querySelectorAll('.pv,.pvt').forEach(e=>e.setAttribute('hidden',''));if(!drag||!drag.on)return;const q=box(drag),sv=[...document.querySelectorAll('svg.pm')],same=drag.a.p===drag.b.p&&drag.a.r===drag.b.r&&drag.a.c===drag.b.c,hit=same&&rgAt(drag.a),cs=hit?'#d92d20':`var(--tc${freeT()%8})`,nw=(q.r1-q.r0+1)*(q.c1-q.c0+1);
+ if(hit){const g=hit,s=sv[g.p],e=s.querySelector('.pv'),t=s.querySelector('.pvt'),x=ML+g.c0*CELL+SELPAD,y=MT+g.r0*CELL+SELPAD,w=(g.c1-g.c0+1)*CELL-2*SELPAD,h=(g.r1-g.r0+1)*CELL-2*SELPAD;e.style.setProperty('--c',cs);t.style.setProperty('--c',cs);e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.removeAttribute('hidden');t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2+(g===selR?18:14));t.textContent='Release to delete';t.removeAttribute('hidden');return}
+ for(let p=q.p0;p<=q.p1;p++){const s=sv[p];if(!s)continue;const e=s.querySelector('.pv'),t=s.querySelector('.pvt'),x=ML+q.c0*CELL+SELPAD,y=MT+q.r0*CELL+SELPAD,w=(q.c1-q.c0+1)*CELL-2*SELPAD,h=(q.r1-q.r0+1)*CELL-2*SELPAD;
+  e.style.setProperty('--c',cs);t.style.setProperty('--c',cs);e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('width',w);e.setAttribute('height',h);e.removeAttribute('hidden');
+  t.setAttribute('x',x+w/2);t.setAttribute('y',y+h/2+4);t.textContent=nw+(nw===1?' well':' wells');t.removeAttribute('hidden')}}
+const rgAt=c=>visRg().find(g=>g.p===c.p&&c.r>=g.r0&&c.r<=g.r1&&c.c>=g.c0&&c.c<=g.c1);
+const pm=$('pmap');
+pm.addEventListener('contextmenu',e=>e.preventDefault());
+pm.addEventListener('touchmove',e=>{if(drag&&drag.on)e.preventDefault()},{passive:false});
+pm.addEventListener('pointerdown',e=>{if(e.target.closest('.rin,.rok,.rno')||(e.pointerType==='mouse'&&e.button))return;const a=locate(e,true);if(!a)return;
+ drag={a,b:a,x:e.clientX,y:e.clientY,on:false};drag.tm=setTimeout(()=>{if(drag){drag.on=true;navigator.vibrate&&navigator.vibrate(15);drawPv()}},350)});
+window.addEventListener('pointermove',e=>{if(!drag)return;if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>10){clearTimeout(drag.tm);drag=null}return}
+ const c=locate(e);if(c&&(c.p!==drag.b.p||c.r!==drag.b.r||c.c!==drag.b.c)){drag.b=c;drawPv()}});
+window.addEventListener('pointerup',e=>{if(!drag)return;clearTimeout(drag.tm);const d=drag;drag=null;drawPv();const msg=t=>{$('pmsg').textContent=t};
+ if(!d.on){const q=visRg().find(g=>g.p===d.a.p&&d.a.r>=g.r0&&d.a.r<=g.r1&&d.a.c>=g.c0&&d.a.c<=g.c1);selR=q||null;renderMap(true);return}
+ const hit=d.a.p===d.b.p&&d.a.r===d.b.r&&d.a.c===d.b.c&&rgAt(d.a);
+ if(hit){undoG=hit;S.rg[S.plate]=S.rg[S.plate].filter(g=>g!==hit);selR=null;msg('Group deleted.');rows();calc();renderMap(true);showUndo();return}
+ const q=box(d);
+ if(visRg().some(g=>g.p>=q.p0&&g.p<=q.p1&&!(q.r1<g.r0||q.r0>g.r1||q.c1<g.c0||q.c0>g.c1))){msg('That selection overlaps another group.');return}
+ const t=newTreatment();let last=null;
+ for(let p=q.p0;p<=q.p1;p++){last={p,r0:q.r0,r1:q.r1,c0:q.c0,c1:q.c1,t};(S.rg[S.plate]=S.rg[S.plate]||[]).push(last)}
+ undoG=null;selR=last;msg(`Group created (${(q.p1-q.p0+1)} plate${q.p1>q.p0?'s':''}). Tap its name on the map to rename it.`);rows();calc();renderMap(true)});
+window.addEventListener('pointercancel',()=>{if(drag){clearTimeout(drag.tm);drag=null;drawPv()}});
+let editOrig=null;
+function cancelEdit(){const o=editOrig;editOrig=null;if(o)S.tn[o.t]=o.v;const a=document.activeElement;if(a&&a.classList&&a.classList.contains('rin'))a.blur();afterName();renderMap(true)}
+pm.addEventListener('focusin',e=>{if(e.target.classList.contains('rin')&&selR&&!(editOrig&&editOrig.t===selR.t))editOrig={t:selR.t,v:S.tn[selR.t]||''}});
+pm.addEventListener('keydown',e=>{if(!e.target.classList.contains('rin'))return;if(e.key==='Enter'){e.preventDefault();e.target.blur()}else if(e.key==='Escape'){e.preventDefault();cancelEdit()}});
+pm.addEventListener('mousedown',e=>{if(e.target.closest('.rok,.rno'))e.preventDefault()});
+pm.addEventListener('pointerdown',e=>{if(e.target.closest('.rok,.rno'))e.preventDefault()});
+pm.addEventListener('click',e=>{const b=e.target.closest('.rok,.rno');if(!b)return;if(b.classList.contains('rno'))cancelEdit();else{const a=document.querySelector('.rin');if(a)a.blur()}});
+document.addEventListener('pointerdown',e=>{const a=document.activeElement;if(a&&a.classList&&a.classList.contains('rin')&&!e.target.closest('.rin,.rok,.rno'))a.blur()},true);
+pm.addEventListener('input',e=>{if(e.target.classList.contains('rin')&&selR){S.tn[selR.t]=e.target.value;afterName(true)}});
+pm.addEventListener('focusout',e=>{if(e.target.classList.contains('rin'))setTimeout(()=>{editOrig=null;if(!(document.activeElement&&document.activeElement.classList.contains('rin')))renderMap(true)},0)});
+$('prp').addEventListener('change',e=>{if(e.target.id==='rgt'&&selR){selR.t=+e.target.value;rows();calc();renderMap(true)}});
+$('prp').addEventListener('click',e=>{if(e.target.id==='rgu'&&undoG){(S.rg[S.plate]=S.rg[S.plate]||[]).push(undoG);selR=undoG;undoG=null;$('pmsg').textContent='Restored.';rows();calc();renderMap(true);return}if(e.target.id==='rgd'&&selR){S.rg[S.plate]=S.rg[S.plate].filter(g=>g!==selR);selR=null;rows();calc();renderMap(true)}});
+sync();rows();calc();
+// ---- Presets (this device, or Supabase when signed in) ----
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let sb=null,user=null,presets=[],pend=null;
+const msg=t=>{$('mmsg').textContent=t||''};
+const cfg=()=>LS('media3_sb')||{};
+const loadLib=()=>window.supabase?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=ok;s.onerror=()=>ng(new Error('Could not load the Supabase library (no network access?)'));document.head.appendChild(s)});
+async function connect(){const c=cfg();if(!c.url||!c.key)return false;await loadLib();sb=window.supabase.createClient(c.url,c.key);const{data}=await sb.auth.getSession();user=data.session?.user||null;return true}
+const T='media_presets';
+async function listP(){if(sb&&user){const{data,error}=await sb.from(T).select('id,name,data,updated_at').order('updated_at',{ascending:false});if(error)throw error;return data}return(LS('media3_presets')||[]).sort((a,b)=>b.updated_at.localeCompare(a.updated_at))}
+async function saveP(name){const data=JSON.parse(JSON.stringify(S)),now=new Date().toISOString();
+ if(sb&&user){const{error}=await sb.from(T).upsert({name,data},{onConflict:'user_id,name'});if(error)throw error}
+ else{const a=(LS('media3_presets')||[]).filter(p=>p.name!==name);a.push({name,data,updated_at:now});LS('media3_presets',a)}}
+async function delP(p){if(sb&&user){const{error}=await sb.from(T).delete().eq('id',p.id);if(error)throw error}else LS('media3_presets',(LS('media3_presets')||[]).filter(q=>q.name!==p.name))}
+function applyState(o){selR=null;const c=JSON.parse(JSON.stringify(o));Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,c);norm();sync();rows();calc()}
+async function refresh(){
+ $('msrc').textContent=user?`Saving to Supabase (${user.email})`:'Saving on this device only. Sign in to Supabase below to sync across devices.';
+ try{presets=await listP()}catch(e){presets=[];msg(e.message||String(e))}
+ $('plist').innerHTML=presets.length?presets.map((p,i)=>`<div class="pr"><span>${esc(p.name)}<small>${esc(new Date(p.updated_at).toLocaleString())}</small></span><button type="button" data-pl="${i}">Load</button><button type="button" data-pd="${i}">${pend===i?'Delete?':'🗑'}</button></div>`).join(''):'<p class="note">No presets yet.</p>';
+ const c=cfg();$('sbu').value=c.url||'';$('sbk').value=c.key||'';$('sbe').value=c.email||''}
+const wrap=async f=>{try{msg('');await f()}catch(e){msg(e.message||String(e))}};
+$('mbtn').onclick=()=>{$('menu').hidden=false;refresh()};
+$('mclose').onclick=()=>{$('menu').hidden=true};
+$('menu').addEventListener('click',e=>{if(e.target.id==='menu')$('menu').hidden=true});
+$('psave').onclick=()=>wrap(async()=>{const n=$('pname').value.trim();if(!n){msg('Enter a preset name.');return}const ex=presets.some(p=>p.name===n);await saveP(n);await refresh();msg(ex?'Overwritten.':'Saved.')});
+$('plist').onclick=e=>{const b=e.target.closest('button');if(!b)return;wrap(async()=>{
+ if(b.dataset.pl!==undefined){applyState(presets[b.dataset.pl].data);$('pname').value=presets[b.dataset.pl].name;$('menu').hidden=true}
+ else if(b.dataset.pd!==undefined){const i=+b.dataset.pd;if(pend===i){pend=null;await delP(presets[i]);await refresh()}else{pend=i;await refresh()}}})};
+const readCfg=()=>{const c={url:$('sbu').value.trim().replace(/\/+$/,''),key:$('sbk').value.trim(),email:$('sbe').value.trim()};if(!c.url||!c.key||!c.email||!$('sbp').value)throw new Error('Enter URL, key, email and password.');LS('media3_sb',c);return c};
+$('sbin').onclick=()=>wrap(async()=>{const c=readCfg();await connect();const{data,error}=await sb.auth.signInWithPassword({email:c.email,password:$('sbp').value});if(error)throw error;user=data.user;$('sbp').value='';await refresh();msg('Signed in.')});
+$('sbup').onclick=()=>wrap(async()=>{const c=readCfg();await connect();const{data,error}=await sb.auth.signUp({email:c.email,password:$('sbp').value});if(error)throw error;user=data.session?.user||null;$('sbp').value='';await refresh();msg(user?'Account created and signed in.':'Check your email to confirm, then press Sign in.')});
+$('sbout').onclick=()=>wrap(async()=>{if(sb)await sb.auth.signOut();user=null;await refresh();msg('Signed out.')});
+if(cfg().url)connect().catch(()=>{});
+</script></body></html>
